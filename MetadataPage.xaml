@@ -1,0 +1,32 @@
+﻿<UserControl x:Class="tool_cantam.MetadataPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="VERI TEMIZLEYICI" Foreground="#00FF9C" FontSize="24" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Text="Dosyalardaki izleme ve EXIF bilgilerini temizler." Foreground="#666" FontSize="12" Margin="0,0,0,25"/>
+
+            <Border Background="#0D0D12" CornerRadius="12" Padding="30" BorderBrush="#1F1F24" BorderThickness="1">
+                <StackPanel>
+                    <Border x:Name="DropArea" Height="150" Background="#050505" CornerRadius="10" 
+                            BorderBrush="#1F1F24" BorderThickness="1" 
+                            AllowDrop="True" Drop="DropArea_Drop" MouseLeftButtonDown="DropArea_MouseLeftButtonDown" Cursor="Hand">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtStatus" Text="dosyayi surukle &amp; birak" Foreground="#00FF9C" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="TxtFileName" Text="Temizlenecek dosyayi sec" Foreground="#444" FontSize="11" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button x:Name="BtnClean" Click="BtnClean_Click" Content="VERIYI TEMIZLE" Margin="0,25,0,0" Height="45" Background="#00FF9C" Foreground="Black" FontWeight="Bold">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>
